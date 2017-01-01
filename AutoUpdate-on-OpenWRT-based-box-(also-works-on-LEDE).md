@@ -61,3 +61,6 @@ Make a crontab entry to execute an update at 4:00am Sundays and Wednesdays in ev
 Run for first time:
 
     /etc/adblock.sh
+
+
+[![braian87](https://avatars3.githubusercontent.com/u/6067040?v=3&s=96)](https://github.com/braian87b) braian87
