@@ -1,6 +1,6 @@
-You can use this project to create a zonefile for Bind and block ads and malware in your hole home network.
-This guide comes from here: https://github.com/mueller-ma/block-ads-via-dns
-On Debian, Raspbian & Ubuntu:
+You can use this project to create a zonefile for Bind and block ads and malware in your hole home network.<br>
+This guide comes from [here](https://github.com/mueller-ma/block-ads-via-dns).<br><br>
+On Debian, Raspbian & Ubuntu:<br>
 - Install DNS Server: `sudo apt install bind9`
 - Add this to /etc/bind/named.conf: `include "/etc/bind/named.conf.blocked";`
 - Create db.blocked and add this:
