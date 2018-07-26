@@ -1,6 +1,6 @@
 A place for a checklist for dropping Python 2.
 
-- [ ] Announce at the top of the readme.
+- [x] Announce at the top of the readme.
 - [ ] Create new branch.
 - [ ] Remove Python 2 tests.
 - [ ] Remove Python 2-related code.
