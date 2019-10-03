@@ -117,7 +117,8 @@ Don't worry you'' learn the meaning of the config later, especially if anything 
 First we creates the rpz.conf and throw the two needed lines into it...
 ```bash
 mkdir -p /etc/unbound/zones/
-printf "Settings for nxdomain zones\n\ninclude: /etc/unbound/zones/adblock.local\tMy own additions\n\ninclude: /etc/unbound/zones/rpz.db\t# The sum of all imported zones\n" > /etc/unbound/rpz.conf
+printf "#Settings for nxdomain zones\n\ninclude: /etc/unbound/zones/adblock.local\t# My own additions\n\ninclude: /etc/unbound/zones/rpz.db\t# The sum of all imported zones\n" > /etc/unbound/rpz.conf
+printf "# My personal additions\n" > /etc/unbound/zones/adblock.local
 ```
 We now uses this extremely simplified import script to load data into `/etc/unbound/zones/rpz.db`. We do that by adding this script in a safe location like the `/root/` folder
 
