@@ -2,7 +2,7 @@
 This wiki will be split in two, one for [linux](#linux) users and one for [Windows](#windows) users
 
 # Why should i setup Unbound?
-Read this [threat](https://github.com/StevenBlack/hosts/issues/1057) to determine if this is for you, but as the writer I'll recommend it.....
+Read this [thread](https://github.com/StevenBlack/hosts/issues/1057) to determine if this is for you, but as the writer I would recommend it.
 
 # Linux
 First you have to do the install of Unbound, and that can be done by the built-in package manager (apt, apt-get, yum etc)
