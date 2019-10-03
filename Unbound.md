@@ -144,6 +144,12 @@ If this was the reply... good it's time to kill the damned systemd-resolved to g
 systemctl disable systemd-resolved
 systemctl restart unbound.service
 ```
+Put the script to the crontab for automatic zone update
+```
+crontab -e
+07 * * * * bash /root/update_unbound.sh > /dev/null 2>&1
+@reboot bash /root/update_unbound.sh > /dev/null 2>&1
+```
 
 ..note: Feel free to add an updated version [here](https://gitlab.com/rpz-zones/toolbox/blob/master/unbound/update_unbound.sh), as this was just written to do some fast import for testing.
 
