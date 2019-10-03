@@ -110,7 +110,60 @@ Don't worry you'' learn the meaning of the config later, especially if anything 
         tls-cert-bundle: /etc/ssl/certs/ca-certificates.crt
 ```
 
+# Linux zone update
+First we creates the rpz.conf and throw the two needed lines into it...
+```bash
+mkdir -p /etc/unbound/zones/
+printf "Settings for nxdomain zones\n\ninclude: /etc/unbound/zones/adblock.local\tMy own additions\n\ninclude: /etc/unbound/zones/rpz.db\t# The sum of all imported zones\n" > /etc/unbound/rpz.conf
+```
+We now uses this extremely simplified import script to load data into `/etc/unbound/zones/rpz.db`. We do that by adding this script in a safe location like the `/root/` folder
+
+```
+wget -qO /root/update_unbound.sh 'https://gitlab.com/rpz-zones/toolbox/raw/master/unbound/update_unbound.sh'
+chmod +x /root/update_unbound.sh
+bash /root/update_unbound.sh
+```
+
+After these commands you should have a bunch of files in `/var/lib/unbound/` like `*.db` and a hole lot of data in `/etc/unbound/zones/rpz.db`. Let's test that by
+
+```
+head /etc/unbound/zones/rpz.db
+wc -l < /etc/unbound/zones/rpz.db
+```
+
+Now we test all of this configuration stuff with `unbound-checkconf` in the terminal and you should get this result
+```
+unbound-checkconf: no errors in /etc/unbound/unbound.conf
+```
+
+If this was the reply... good it's time to kill the damned systemd-resolved to get the control back from ubuntu and restart unbound to get our new recursor up and running
+```
+systemctl disable systemd-resolved
+systemctl restart unbound.service
+```
+
+..note: Feel free to add an updated version [here](https://gitlab.com/rpz-zones/toolbox/blob/master/unbound/update_unbound.sh), as this was just written to do some fast import for testing.
+
+# Final chapter
+Now you have to change the `DNS server` setup on you network configuration. How this is done varies, but on kubuntu (KDE) and Ubuntu GD you have a network icon you can click on, and you should be able to find the right solution, else do a [search](https://duckduckgo.com/?q=Change+DNS+Settings+Ubuntu&t=canonical&ia=web)
+
+# Forwarders
+As unbound is _**THE**_ fastest recursor (resolver) you shouldn't need this, however having a upfront updated DNS server to increasing privacy and security against bad boys, it can make sense, and here is a simple copy paste, no explanations.
+```
+printf "\ninclude: \"/etc/unbound/unbound.conf.d/forward.default\"\n" >> /etc/unbound/unbound.conf
+wget -qO '/etc/unbound/unbound.conf.d/forward.default' 'https://gitlab.com/rpz-zones/toolbox/blob/master/unbound/unbound.conf.d/forward.default'
+```
+
 # Windows
+As I really haven't touched a Windows the last 6 years I'm properly not the right guy to write this chapter...
+
+However you have to get the referrals in the [service.conf](https://gitlab.com/rpz-zones/toolbox/blob/master/unbound/windows%20configs/service.conf) to look a bit like these...
+
+# Windows installer
+You found the latest EXE installer for Windows [here](https://nlnetlabs.nl/projects/unbound/download/, NLnet Labs)
+
+# Conf options
+To find current options please refer to https://nlnetlabs.nl/documentation/unbound/unbound.conf/ 
 
 # About Unound
 
