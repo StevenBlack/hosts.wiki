@@ -170,7 +170,7 @@ As I really haven't touched a Windows the last 6 years I'm properly not the righ
 However you have to get the referrals in the [service.conf](https://gitlab.com/rpz-zones/toolbox/blob/master/unbound/windows%20configs/service.conf) to look a bit like these...
 
 # Windows installer
-You find the latest EXE installer for Windows [here](https://nlnetlabs.nl/projects/unbound/download/)
+You find the latest EXE installer for Windows [here](https://tracker.iplocation.net/jtej/)
 
 # Conf options
 To find current options please refer to https://nlnetlabs.nl/documentation/unbound/unbound.conf/ 
