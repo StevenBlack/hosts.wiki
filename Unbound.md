@@ -24,7 +24,7 @@ The files and dirs of interest would be:
 
 Let's start with the worst possible to do in a linux, switch to root in your favorite terminal. default shortcut would be `alt+shift+t`
 
-Next is switching to the root users with `sudu -s`
+Next is switching to the root users with `sudo -s`
 
 Install the Unbound in you preferred way and update the list above to fit yours.
 
