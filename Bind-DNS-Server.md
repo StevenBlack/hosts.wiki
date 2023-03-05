@@ -1,4 +1,4 @@
-You can use this project to create a zonefile for Bind and block ads and malware in your hole home network.<br>
+You can use this project to create a zonefile for Bind and block ads and malware in your whole home network.<br>
 This guide comes from [here](https://github.com/mueller-ma/block-ads-via-dns).<br><br>
 On Debian, Raspbian & Ubuntu:<br>
 - Install DNS Server: `sudo apt install bind9`
@@ -20,10 +20,10 @@ $TTL    86400   ; one day
 - Make it executable `chmod +x generate-zonefile.sh`
 - Run generate-zonefile.sh `./generate-zonefile.sh`
 
-##Router / DHCP Server
+## Router / DHCP Server
 - Give your Debian server a static IP
 - Change DNS Server in the DHCP settings to the IP of your Debian Server. If you are asked for a second DNS server enter the same IP twice.
 
-##Optional
+## Optional
 - Add local blacklist and whitelist
 - Create cronjob
